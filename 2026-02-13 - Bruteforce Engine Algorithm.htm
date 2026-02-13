@@ -1,0 +1,67 @@
+<p id=output>
+
+<script>
+///////////////////////////////////////////////////////////////////////////////////////
+//                                                                                   //
+//                                                                                   //
+//   Bruteforce Engine Algorithm                                                     //
+//   Ver 1.01                                                                        //
+//   OakTheDave on GitHub                                                            //
+//   13/Fev/2026                                                                     //
+//                                                                                   //
+//                                                                                   //
+///////////////////////////////////////////////////////////////////////////////////////
+
+var charlist = ["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","x","y","w","z","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","X","Y","W","Z","_"," "];
+var currentword = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+var currentword2 = ["","","","","","","","","","","","","","",""];
+var bruteword = "";
+var index = 0;
+var temp = "";
+
+function moveindex()
+{
+if (currentword[currentword.length-1-index] == 0)
+{
+index = index + 1;
+currentword[currentword.length-1-index+1] = 1;
+currentword[currentword.length-1-index] = (currentword[currentword.length-1-index]+1)%(charlist.length+1);
+
+} else
+{
+index = 0;
+}
+
+}
+
+
+setInterval(function () {
+
+for (let i = 0; i < currentword.length+1; i++)
+{
+if (currentword[currentword.length+1-i]>0){
+temp = currentword[currentword.length+1-i];
+currentword2[currentword.length+1-i] = charlist[temp-1];
+}
+}
+
+
+bruteword = currentword2.join("");
+
+//document.getElementById("output").innerHTML = bruteword + "<br>" + document.getElementById("output").innerHTML;
+
+document.getElementById("output").innerHTML = bruteword + "<br>Current word: " + currentword;
+
+currentword[currentword.length-1-index] = (currentword[currentword.length-1-index] + 1)%(charlist.length+1);
+
+if (currentword[currentword.length-1-index] == 0)
+{
+for (let i = 0; i < currentword.length-1; i++)
+{
+moveindex();
+}
+}
+
+}, 1);
+
+</script>
